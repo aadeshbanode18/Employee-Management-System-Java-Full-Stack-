@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Management System</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-row">
+      <strong class="brand">Employee Management</strong>
+      <nav aria-label="Main">
+        <a href="#dashboard" data-view="dashboard">Dashboard</a>
+        <a href="#employees" data-view="employees">Employees</a>
+        <a href="#leaves" data-view="leaves">Leave requests</a>
+      </nav>
+    </div>
+  </header>
+
+  <p id="demo-banner" class="banner" hidden>Demo mode: sample data is kept in this browser only. Run the project locally to use the Java backend.</p>
+
+  <main class="wrap">
+    <section id="view-dashboard" aria-labelledby="h-dashboard">
+      <h1 id="h-dashboard">Dashboard</h1>
+      <div id="stats" class="stats"></div>
+      <div class="panel">
+        <h2>Employees by department</h2>
+        <ul id="departments" class="bars"></ul>
+      </div>
+    </section>
+
+    <section id="view-employees" aria-labelledby="h-employees" hidden>
+      <div class="head">
+        <h1 id="h-employees">Employees</h1>
+        <button type="button" id="add-employee" class="primary">Add employee</button>
+      </div>
+      <div class="filters">
+        <label>Search <input type="search" id="search" placeholder="Name, email or job title"></label>
+        <label>Department <select id="filter-department"><option value="">All departments</option></select></label>
+        <label>Status <select id="filter-status"><option value="">All statuses</option></select></label>
+      </div>
+      <div class="panel table-panel">
+        <table>
+          <thead><tr><th>Employee</th><th>Department</th><th>Job title</th><th>Annual salary</th><th>Joined</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="employee-rows"></tbody>
+        </table>
+        <p id="employee-empty" class="empty" hidden></p>
+      </div>
+    </section>
+
+    <section id="view-leaves" aria-labelledby="h-leaves" hidden>
+      <div class="head">
+        <h1 id="h-leaves">Leave requests</h1>
+        <button type="button" id="add-leave" class="primary">New leave request</button>
+      </div>
+      <div class="filters">
+        <label>Status <select id="filter-leave"><option value="">All statuses</option></select></label>
+      </div>
+      <div class="panel table-panel">
+        <table>
+          <thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Days</th><th>Reason</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="leave-rows"></tbody>
+        </table>
+        <p id="leave-empty" class="empty" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="employee-dialog" aria-labelledby="employee-title">
+    <form id="employee-form" novalidate>
+      <h2 id="employee-title">Add employee</h2>
+      <p class="form-error" role="alert"></p>
+      <div class="grid">
+        <label>First name <input name="firstName" autocomplete="off"><small data-error="firstName"></small></label>
+        <label>Last name <input name="lastName" autocomplete="off"><small data-error="lastName"></small></label>
+        <label class="wide">Email <input name="email" type="email" autocomplete="off"><small data-error="email"></small></label>
+        <label>Department <select name="department"></select><small data-error="department"></small></label>
+        <label>Job title <input name="jobTitle" autocomplete="off"><small data-error="jobTitle"></small></label>
+        <label>Annual salary (INR) <input name="salary" type="number" min="0" step="1" inputmode="numeric"><small data-error="salary"></small></label>
+        <label>Joining date <input name="joiningDate" type="date"><small data-error="joiningDate"></small></label>
+        <label>Status <select name="status"></select><small data-error="status"></small></label>
+      </div>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Save employee</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="leave-dialog" aria-labelledby="leave-title">
+    <form id="leave-form" novalidate>
+      <h2 id="leave-title">New leave request</h2>
+      <p class="form-error" role="alert"></p>
+      <div class="grid">
+        <label class="wide">Employee <select name="employeeId"></select><small data-error="employeeId"></small></label>
+        <label class="wide">Leave type <select name="type"></select><small data-error="type"></small></label>
+        <label>Start date <input name="startDate" type="date"><small data-error="startDate"></small></label>
+        <label>End date <input name="endDate" type="date"><small data-error="endDate"></small></label>
+        <label class="wide">Reason <input name="reason" autocomplete="off"><small data-error="reason"></small></label>
+      </div>
+      <div class="actions">
+        <button type="button" data-close>Cancel</button>
+        <button type="submit" class="primary">Submit request</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" aria-labelledby="confirm-title">
+    <h2 id="confirm-title">Delete employee</h2>
+    <p id="confirm-text"></p>
+    <div class="actions">
+      <button type="button" data-close>Cancel</button>
+      <button type="button" id="confirm-delete" class="danger">Delete</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
